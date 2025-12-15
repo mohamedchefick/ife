@@ -1,0 +1,14 @@
+/* Import et utilisation multiple */
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double+Ink:wght@100..900&family=Instrument+Sans:wght@400..700&family=Montserrat:wght@100..900&family=Quicksand:wght@300..700&display=swap');
+@import "tailwindcss";
+
+
+body {
+  font-family: 'Quicksand', sans-serif; /* défaut actuel */
+}
+.font-quicksand { font-family: 'Quicksand', sans-serif; }
+.font-bitcount { font-family: 'Bitcount Grid Double Ink', sans-serif; }
+.font-instrument { font-family: 'Instrument Sans', sans-serif; }
+.font-montserrat { font-family: 'Montserrat', sans-serif; }
+/* Ajoutez Nunito selon besoin */
+.font-nunito { font-family: 'Nunito Sans', sans-serif; }
