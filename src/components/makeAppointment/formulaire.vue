@@ -1,15 +1,19 @@
 <!-- Step 3 - Formulaire de Pré-consultation -->
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { useAppointmentStore } from '../../stores/useAppointmentStore'
 import ic_infoPerso from '../../assets/icon/ic_infoPerso.svg'
 import ic_selection from '../../assets/icon/ic_selection.svg'
 import ic_noSelection from '../../assets/icon/ic_noSelection.svg'
 
+const router = useRouter()
+
 const store = useAppointmentStore()
 
 const errors = ref<Record<string, string>>({})
 const showSuccessPopup = ref(false)
+const appointmentAmount = ref(1) // Montant en XOF (5000 XOF)
 
 const healthProblems = [
   { key: 'obesite', label: 'Surpoids ou Obésité' },
@@ -45,7 +49,8 @@ const validateStep3 = () => {
 
 const handleSubmit = async () => {
   if (validateStep3()) {
-    const success = await store.submitAppointment()
+    // Lancer le paiement KKiaPay suivi de la soumission
+    const success = await store.submitAppointmentWithPayment(appointmentAmount.value)
     if (success) {
       showSuccessPopup.value = true
     } else {
@@ -58,6 +63,12 @@ const handleSubmit = async () => {
 
 const closeSuccessPopup = () => {
   showSuccessPopup.value = false
+  // Réinitialiser le formulaire et rediriger vers la page de rendez-vous
+  store.resetForm()
+  // Rediriger vers la page de rendez-vous après un court délai
+  setTimeout(() => {
+    router.push('/makeAppointment')
+  }, 300)
 }
 </script>
 
@@ -446,26 +457,26 @@ const closeSuccessPopup = () => {
       <div class="flex flex-col sm:flex-row justify-between items-center gap-3 mt-8">
         <button
           @click="store.prevStep()"
-          :disabled="store.loading"
+          :disabled="store.paymentProcessing || store.loading"
           class="w-full sm:w-auto px-6 py-3 rounded-full border-2 border-[#1B712A] text-[#1B712A] font-semibold hover:bg-[#1B712A] hover:text-white transition-colors disabled:opacity-50 cursor-pointer"
          >
           ← Retour
         </button>
         <button
           @click="handleSubmit"
-          :disabled="!store.isStep3Valid() || store.loading"
+          :disabled="!store.isStep3Valid() || store.paymentProcessing || store.loading"
           :class="[
             'w-full sm:w-auto px-8 py-3 rounded-full text-white text-center text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2',
-            store.isStep3Valid() && !store.loading
+            store.isStep3Valid() && !store.paymentProcessing && !store.loading
               ? 'bg-[#1B712A] hover:bg-[#155a22] hover:scale-105 cursor-pointer shadow-lg'
               : 'bg-gray-400 cursor-not-allowed opacity-50'
           ]"
         >
-          <svg v-if="store.loading" class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <svg v-if="store.paymentProcessing || store.loading" class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
-          <span>{{ store.loading ? 'Envoi en cours...' : 'Confirmer le rendez-vous' }}</span>
+          <span>{{ store.paymentProcessing ? 'Paiement en cours...' : store.loading ? 'Envoi en cours...' : `Payer ${appointmentAmount} XOF & Confirmer` }}</span>
         </button>
       </div>
     </div>
