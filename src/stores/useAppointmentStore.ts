@@ -44,6 +44,8 @@ export const useAppointmentStore = defineStore('appointment', () => {
   const loading = ref(false)
   const success = ref(false)
   const error = ref('')
+  const paymentProcessing = ref(false)
+  const paymentSuccess = ref(false)
 
   // Validation Step 1
   const isStep1Valid = () => {
@@ -204,10 +206,13 @@ export const useAppointmentStore = defineStore('appointment', () => {
       console.log('✅ Email envoyé avec succès')
       success.value = true
       
-      // Réinitialiser après 3 secondes
-      setTimeout(() => {
-        resetForm()
-      }, 3000)
+      // Réinitialiser après 3 secondes seulement si ce n'est pas un paiement
+      // (pour les paiements, on laisse le popup de succès s'afficher)
+      if (!paymentSuccess.value) {
+        setTimeout(() => {
+          resetForm()
+        }, 3000)
+      }
 
       return true
     } catch (err: any) {
@@ -216,6 +221,175 @@ export const useAppointmentStore = defineStore('appointment', () => {
       return false
     } finally {
       loading.value = false
+    }
+  }
+
+  // Référence pour la résolution du paiement
+  let paymentResolver: ((value: boolean) => void) | null = null
+  let paymentRejecter: ((reason?: any) => void) | null = null
+
+  // Fonction de callback globale pour KKiaPay (sera appelée par le widget)
+  const handleKkiapayCallback = (response: any) => {
+    console.log('📞 Callback KKiaPay reçu:', response)
+    
+    if (paymentResolver && paymentRejecter) {
+      // Vérifier le statut du paiement selon différentes structures de réponse KKiaPay
+      const isSuccess = 
+        response?.status === 'SUCCESS' || 
+        response?.status === 'success' ||
+        response?.transactionId ||
+        (response && typeof response === 'object' && !response.error && !response.failed)
+      
+      if (isSuccess) {
+        console.log('✅ Paiement réussi:', response)
+        paymentSuccess.value = true
+        paymentResolver(true)
+      } else {
+        console.log('❌ Paiement échoué ou annulé:', response)
+        paymentSuccess.value = false
+        paymentRejecter(new Error('Le paiement a échoué ou a été annulé'))
+      }
+      
+      // Réinitialiser les références
+      paymentResolver = null
+      paymentRejecter = null
+    } else {
+      console.warn('⚠️ Callback reçu mais aucun resolver actif')
+    }
+  }
+
+  // Exposer la fonction de callback globalement pour que KKiaPay puisse l'appeler
+  if (typeof window !== 'undefined') {
+    (window as any).handleKkiapayCallback = handleKkiapayCallback
+  }
+
+  // Initialiser le paiement KKiaPay via le widget
+  const initializePayment = async (amount: number) => {
+    return new Promise<boolean>((resolve, reject) => {
+      try {
+        // Stocker les fonctions de résolution
+        paymentResolver = resolve
+        paymentRejecter = reject
+
+        // Attendre que le script KKiaPay soit chargé
+        const checkKkiapayLoaded = () => {
+          if (typeof (window as any).openKkiapayWidget !== 'undefined') {
+            // Ouvrir le widget de paiement
+            const kkiapayApiKey = 'a2c7ac57eea179b6fa9f3397041740d9d19219af'
+            
+            // Nettoyer et formater le numéro de téléphone (garder uniquement les chiffres)
+            const cleanedPhone = telephone.value.replace(/[^\d]/g, '')
+            
+            // Vérifier que le numéro est valide (au moins 8 chiffres)
+            if (!cleanedPhone || cleanedPhone.length < 8) {
+              paymentResolver = null
+              paymentRejecter = null
+              reject(new Error('Numéro de téléphone invalide'))
+              return
+            }
+            
+            // Numéro de téléphone pour recevoir l'argent
+            
+            // Ouvrir le widget KKiaPay
+            const paymentData = {
+              amount: Math.round(amount), // S'assurer que le montant est un entier
+              phone: cleanedPhone, // Numéro du client qui paie
+              email: email.value,
+              name: nomPrenom.value,
+              key: kkiapayApiKey,
+              callback: 'handleKkiapayCallback', // Nom de la fonction de callback globale
+              data: {
+                description: `Pré-consultation nutritionnelle - ${selectedDate.value}`,
+                appointmentDate: selectedDate.value,
+                appointmentTime: selectedTime.value,
+              }
+            }
+            
+            console.log('🚀 Ouverture du widget KKiaPay avec:', { 
+              ...paymentData, 
+              key: '***',
+              amount: `${paymentData.amount} XOF`
+            })
+            ;(window as any).openKkiapayWidget(paymentData)
+          } else {
+            // Réessayer après un court délai
+            setTimeout(() => {
+              if (typeof (window as any).openKkiapayWidget !== 'undefined') {
+                checkKkiapayLoaded()
+              } else {
+                paymentResolver = null
+                paymentRejecter = null
+                reject(new Error('Erreur lors du chargement du service de paiement.'))
+              }
+            }, 500)
+          }
+        }
+
+        // Vérifier immédiatement ou attendre le chargement
+        if (typeof (window as any).openKkiapayWidget !== 'undefined') {
+          checkKkiapayLoaded()
+        } else {
+          // Attendre que le script soit chargé
+          const maxAttempts = 20
+          let attempts = 0
+          const interval = setInterval(() => {
+            attempts++
+            if (typeof (window as any).openKkiapayWidget !== 'undefined') {
+              clearInterval(interval)
+              checkKkiapayLoaded()
+            } else if (attempts >= maxAttempts) {
+              clearInterval(interval)
+              paymentResolver = null
+              paymentRejecter = null
+              reject(new Error('Erreur lors du chargement du service de paiement.'))
+            }
+          }, 100)
+        }
+      } catch (err: any) {
+        console.error('❌ Erreur initialisation paiement:', err)
+        paymentResolver = null
+        paymentRejecter = null
+        reject(err)
+      }
+    })
+  }
+
+  // Soumettre le rendez-vous avec paiement
+  const submitAppointmentWithPayment = async (amount: number) => {
+    paymentProcessing.value = true
+    error.value = ''
+    paymentSuccess.value = false
+
+    try {
+      console.log('💳 Initialisation du paiement pour', amount, 'XOF')
+      
+      // Effectuer le paiement
+      const paymentResult = await initializePayment(amount)
+      
+      if (!paymentResult) {
+        console.error('❌ Paiement échoué')
+        return false
+      }
+      
+      console.log('✅ Paiement confirmé, envoi de l\'email...')
+      
+      // Si paiement réussi, soumettre le rendez-vous
+      const emailSent = await submitAppointment()
+      
+      if (emailSent) {
+        console.log('✅ Rendez-vous confirmé et email envoyé')
+        // Ne pas réinitialiser immédiatement, laisser le popup de succès s'afficher
+        return true
+      } else {
+        console.error('❌ Email non envoyé malgré le paiement réussi')
+        return false
+      }
+    } catch (err: any) {
+      console.error('❌ Erreur paiement:', err)
+      paymentSuccess.value = false
+      return false
+    } finally {
+      paymentProcessing.value = false
     }
   }
 
@@ -261,6 +435,8 @@ export const useAppointmentStore = defineStore('appointment', () => {
     currentStep.value = 1
     success.value = false
     error.value = ''
+    paymentProcessing.value = false
+    paymentSuccess.value = false
   }
 
   return {
@@ -299,6 +475,8 @@ export const useAppointmentStore = defineStore('appointment', () => {
     loading,
     success,
     error,
+    paymentProcessing,
+    paymentSuccess,
     
     // Methods
     isStep1Valid,
@@ -307,6 +485,7 @@ export const useAppointmentStore = defineStore('appointment', () => {
     nextStep,
     prevStep,
     submitAppointment,
+    submitAppointmentWithPayment,
     resetForm,
   }
 })
