@@ -63,7 +63,7 @@ onMounted(async () => {
     </div>
   <div class="px-6 lg:px-28 py-10 min-h-screen">
     <!-- Titre de la page -->
-    <h1 class="text-4xl font-bold text-center mb-12">Blog Santé</h1>
+    <h1 class="text-4xl font-bold text-center mb-12 font-new-kansas">Blog Santé</h1>
 
     <!-- Loading state -->
     <div v-if="loading" class="flex justify-center items-center h-64">

@@ -15,7 +15,7 @@ import ic_optionHero from '../../assets/icon/ic_optionHero.svg'
 
     <!-- Texte -->
     <div class="md:w-1/2 space-y-5 relative">
-      <div class="text-[#1E5931] font-extrabold text-5xl lg:text-7xl 2xl:text-8xl">
+      <div class="text-[#1E5931] font-extrabold text-5xl lg:text-6xl 2xl:text-8xl font-new-kansas">
         {{ $t("heroHome") }}
       </div>
       <div class="text-[#13131F] text-2xl sm:text-xl lg:text-2xl 2xl:text-3xl">

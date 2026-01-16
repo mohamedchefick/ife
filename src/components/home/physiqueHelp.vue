@@ -70,7 +70,7 @@ onMounted(() => {
       </div>
       
       <!-- Bloc droit : texte -->
-      <div class="text-[#201F44] font-extrabold text-3xl sm:text-5xl lg:text-6xl 2xl:text-7xl md:w-1/2 relative z-10 px-5 text-center md:text-left mb-10 -mt-10 md:-mt-0">
+      <div class="text-[#201F44] font-new-kansas font-extrabold text-3xl sm:text-5xl lg:text-6xl 2xl:text-7xl md:w-1/2 relative z-10 px-5 text-center md:text-left mb-10 -mt-10 md:-mt-0">
         {{ $t("helpPhysiqueAndmental") }}
       </div>
     </div>

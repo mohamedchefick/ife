@@ -5,13 +5,13 @@ import imgPresentation from '../../assets/images/img_presentation.webp'
 <template>
     <div class="flex justify-center px-6 lg:px-28 py-12 gap-10 items-center">
         <div class="md:w-[40%] space-y-2">
-            <div class="text-[#FDA502] font-semibold text-2xl text-center md:text-left">
+            <div class="text-[#FDA502] font-semibold text-2xl text-center md:text-left font-new-kansas">
                 {{ $t("helloGuys") }}
             </div>
-            <div class="text-[#1B712A] font-bold text-5xl md:text-7xl text-center md:text-left">
+            <div class="text-[#1B712A] font-bold text-5xl md:text-7xl text-center md:text-left font-new-kansas">
                 {{ $t("ifeKOHOSSI") }}
             </div>
-            <div class="text-[#191A2E] font-semibold text-2xl md:text-3xl text-center md:text-left">
+            <div class="text-[#191A2E] font-semibold text-2xl md:text-3xl text-center md:text-left font-new-kansas">
                 {{ $t("13ansExpere") }}
             </div>
             <div class="text-[#60726B] font-medium 2xl:text-2xl text-center md:text-left">

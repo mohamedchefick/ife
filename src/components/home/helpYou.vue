@@ -84,7 +84,7 @@ const navigateToRoute = (routeName?: string) => {
     <!-- Titre principal -->
     <div class="font-semibold text-4xl 2xl:text-5xl w-full flex justify-center">
       <div class="md:w-1/2">
-        <div class="text-center font-semibold text-3xl xl:text-4xl" v-html="$t('helpYou')"></div>
+        <div class="text-center font-semibold text-3xl xl:text-4xl font-new-kansas" v-html="$t('helpYou')"></div>
       </div>
     </div>
 

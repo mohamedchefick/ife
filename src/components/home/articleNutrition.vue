@@ -64,7 +64,7 @@ onMounted(fetchArticles)
 <template>
   <div>
     <!-- Titre -->
-    <div class="text-[#191A2E] font-extrabold text-4xl text-center mb-5">
+    <div class="text-[#191A2E] font-extrabold text-4xl text-center mb-5 font-new-kansas">
       {{ $t("articleNutrition") }}
     </div>
 

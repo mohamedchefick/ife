@@ -7,7 +7,7 @@ import IMGOldMAnHero from '../../assets/images/img_pragnent.webp'
   <div class="bg-[#F3704C] lg:ps-28 flex flex-col md:flex-row justify-center items-center pt-18">
     <!-- Bloc texte -->
     <div class="space-y-5 w-full md:w-2/4 md:-mr-40 mt-6 md:mt-0 text-center md:text-left px-6 md:px-0">
-      <div class="text-[#FFFFFF] font-extrabold text-6xl 2xl:text-8xl">
+      <div class="text-[#FFFFFF] font-extrabold text-6xl 2xl:text-8xl font-new-kansas">
         Femme enceinte
       </div>
       <div class="text-[#FFFFFF] font-medium md:text-xl 2xl:text-2xl">

@@ -65,7 +65,7 @@ onMounted(() => {
 
     <!-- Contenu principal -->
     <div class="relative z-10 w-full px-6 lg:px-28">
-      <div class="font-semibold text-3xl md:text-5xl 2xl:text-6xl text-[#004E0E] md:w-2/3 text-center md:text-left">
+      <div class="font-semibold text-3xl md:text-5xl 2xl:text-6xl text-[#004E0E] md:w-2/3 text-center md:text-left font-new-kansas">
         {{ $t("creatTitle") }}
       </div>
 

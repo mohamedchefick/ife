@@ -7,7 +7,7 @@ import IMGOldMAnHero from '../../assets/images/img_didiabete.webp'
   <div class="bg-[#7D37D8] lg:ps-28 flex flex-col md:flex-row justify-center items-center pt-28">
     <!-- Bloc texte -->
     <div class="space-y-5 md:w-2/4 mt-6 md:mt-0 text-center md:text-left px-6 md:px-0">
-      <div class="text-[#FFFFFF] font-extrabold text-6xl 2xl:text-8xl">
+      <div class="text-[#FFFFFF] font-extrabold text-6xl 2xl:text-8xl font-new-kansas">
         Diabète
       </div>
       <div class="text-[#FFFFFF] font-medium text-xl 2xl:text-2xl">

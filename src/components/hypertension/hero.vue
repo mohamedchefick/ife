@@ -7,7 +7,7 @@ import IMGOldMAnHero from '../../assets/images/img_oldHeroHypertension.webp'
   <div class="bg-[#1E5931] lg:ps-28 flex flex-col md:flex-row justify-center items-center pt-28">
     <!-- Bloc texte -->
     <div class="space-y-5 lg:w-2/4 lg:-mr-40 mt-6 md:mt-0 text-center md:text-left px-6 md:px-0">
-      <div class="text-[#FFFFFF] font-extrabold text-5xl lg:text-6xl 2xl:text-8xl text-center md:text-left">
+      <div class="text-[#FFFFFF] font-extrabold text-5xl lg:text-6xl 2xl:text-8xl text-center md:text-left font-new-kansas">
         Hypertension artérielle
       </div>
       <div class="text-[#FFFFFF] font-medium lg:text-xl 2xl:text-2xl text-center md:text-left">

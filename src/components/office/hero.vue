@@ -1,10 +1,10 @@
 <template>
     <div class="bg-[#FFFAF4] h-screen flex justify-center items-center">
         <div class="">
-            <div class="text-center font-extrabold text-[#995401] text-4xl md:text-5xl 2xl:text-7xl">
+            <div class="text-center font-extrabold text-[#995401] text-4xl md:text-5xl 2xl:text-7xl font-new-kansas">
                 {{ $t('cabinet') }}
             </div>
-            <div class="text-center mt-4 text-xl md:text-2xl font-bold text-[#13131F] md:w-2/3 mx-auto">
+            <div class="text-center mt-4 text-xl md:text-2xl font-bold text-[#13131F] md:w-2/3 mx-auto font-new-kansas">
                 {{ $t('cabinetDescpu') }}
             </div>
             <div class="flex justify-center mt-8">

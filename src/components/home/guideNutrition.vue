@@ -9,7 +9,7 @@ import IMGGuideButrition from '../../assets/images/IMG_guidenutrion.webp'
                 <img :src="IMGGuideButrition" class="w-1/2 md:w-full" alt="">
             </div>
             <div class="md:w-1/2 space-y-7">
-                <div class="text-[#201F44] font-extrabold text-4xl lg:text-4xl 2xl:text-6xl hidden md:flex ">
+                <div class="text-[#201F44] font-extrabold text-4xl lg:text-4xl 2xl:text-6xl hidden md:flex font-new-kansas">
                     {{ $t("guideFruits") }}
                 </div>
                 <div class="text-[#525269] font-semibold text-sm sm:text-sm  lg:text-xl 2xl:text-3xl text-center md:text-left">

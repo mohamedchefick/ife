@@ -7,7 +7,7 @@ import IMGOldMAnHero from '../../assets/images/img_OldWomanHero.webp'
   <div class="bg-[#AADDFD] lg:ps-28 flex flex-col md:flex-row justify-center items-center pt-18">
     <!-- Bloc texte -->
     <div class="space-y-5 w-full md:w-2/4 md:-mr-40 mt-6 md:mt-0 text-center md:text-left px-6 md:px-0">
-      <div class="text-[#184569] font-extrabold text-6xl 2xl:text-8xl">
+      <div class="text-[#184569] font-extrabold text-6xl 2xl:text-8xl font-new-kansas">
         Bien être
       </div>
       <div class="text-[#1B1A2F] font-medium md:text-xl 2xl:text-2xl">

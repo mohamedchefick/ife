@@ -13,7 +13,7 @@ const store = useAppointmentStore()
 
 const errors = ref<Record<string, string>>({})
 const showSuccessPopup = ref(false)
-const appointmentAmount = ref(1) // Montant en XOF (5000 XOF)
+const appointmentAmount = ref(5000) // Montant en XOF (5000 XOF)
 
 const healthProblems = [
   { key: 'obesite', label: 'Surpoids ou Obésité' },

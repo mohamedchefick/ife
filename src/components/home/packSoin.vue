@@ -72,7 +72,7 @@ const packs = [
 <template>
   <div class="py-32">
     <!-- Titre -->
-    <div class="text-center text-[#191A2E] font-extrabold text-3xl md:text-5xl 2xl:text-6xl">
+    <div class="text-center text-[#191A2E] font-extrabold text-3xl md:text-5xl 2xl:text-6xl font-new-kansas">
       {{ $t("packSoin") }}
     </div>
     

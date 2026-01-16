@@ -49,7 +49,7 @@ const testimonials = [
 <template>
   <div class="py-20">
     <!-- Titre -->
-    <div class="text-[#191A2E] font-extrabold text-4xl lg:text-6xl mb-12 px-6 lg:px-28 text-center">
+    <div class="text-[#191A2E] font-extrabold text-4xl lg:text-6xl mb-12 px-6 lg:px-28 text-center font-new-kansas">
       {{ $t("whatPtaientsSays") }}
     </div>
 

@@ -68,7 +68,7 @@ const tips = [
   <div class="py-20 px-6 lg:px-28">
     <!-- Section titre -->
     <div>
-      <div class="text-[#004E0E] text-4xl 2xl:text-6xl text-center w-full md:w-1/2 mx-auto">
+      <div class="text-[#004E0E] text-4xl 2xl:text-6xl text-center w-full md:w-1/2 mx-auto font-new-kansas">
         Vaincre le diabète avec une alimentation contrôlée
       </div>
 

@@ -71,7 +71,7 @@ const tips = [
 <template>
   <div class="py-20 px-6 lg:px-28">
     <div class="">
-      <div class="text-[#004E0E] text-4xl 2xl:text-6xl text-center md:w-2/5 mx-auto">
+      <div class="text-[#004E0E] text-4xl 2xl:text-6xl text-center md:w-2/5 mx-auto font-new-kansas">
         Conseils pratiques pour une femme enceinte
       </div>
       <div class="md:w-1/2 text-center mx-auto mt-4 text-[#1B1A2F] font-medium text-lg 2xl:text-2xl">

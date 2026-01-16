@@ -34,10 +34,10 @@ const stats = [
         :key="index"
         class="flex-shrink-0 flex flex-col justify-center w-72 sm:w-80 lg:w-auto border-4 border-[#A1D2A966] rounded-4xl p-6 py-8 text-center space-y-3 bg-white shadow-sm hover:shadow-lg transition duration-300 snap-start"
       >
-        <div class="font-bold text-4xl 2xl:text-7xl text-[#1B712A]">
+        <div class="font-bold text-4xl 2xl:text-7xl text-[#1B712A] font-new-kansas">
           {{ stat.value }}
         </div>
-        <div class="text-[#1B712A] font-extrabold text-lg 2xl:text-xl">
+        <div class="text-[#1B712A] font-extrabold text-lg 2xl:text-xl font-new-kansas">
           {{ stat.subtitle }}
         </div>
         <div class="text-[#13131F] font-semibold text-lg 2xl:text-2xl">

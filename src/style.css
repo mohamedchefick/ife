@@ -2,6 +2,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double+Ink:wght@100..900&family=Instrument+Sans:wght@400..700&family=Montserrat:wght@100..900&family=Quicksand:wght@300..700&display=swap');
 @import "tailwindcss";
 
+/* New Kansas Font */
+@font-face {
+  font-family: 'New Kansas';
+  src: url('/src/assets/New Kansas font/New Kansas Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'New Kansas';
+  src: url('/src/assets/New Kansas font/New Kansas Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'New Kansas';
+  src: url('/src/assets/New Kansas font/New Kansas Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+}
 
 body {
   font-family: 'Quicksand', sans-serif; /* défaut actuel */
@@ -10,5 +31,6 @@ body {
 .font-bitcount { font-family: 'Bitcount Grid Double Ink', sans-serif; }
 .font-instrument { font-family: 'Instrument Sans', sans-serif; }
 .font-montserrat { font-family: 'Montserrat', sans-serif; }
+.font-new-kansas { font-family: 'New Kansas', sans-serif; }
 /* Ajoutez Nunito selon besoin */
 .font-nunito { font-family: 'Nunito Sans', sans-serif; }

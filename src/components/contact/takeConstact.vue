@@ -112,16 +112,16 @@ const submitForm = async () => {
 </script>
 
 <template>
-    <div class="mt-40 2xl:mt-60 mb-40">
-        <div class="text-[#004E0E] font-semibold text-5xl md:text-7xl text-center">
+    <div class="mt-40 2xl:mt-60 mb-40 ">
+        <div class="text-[#004E0E] font-semibold text-5xl md:text-7xl text-center font-new-kansas">
             Prenons contact
         </div>
-        <div class="text-[#1B1A2F] font-medium text-xl md:text-2xl text-center md:w-2/3 mx-auto mt-4 mb-20">
+        <div class="text-[#1B1A2F] font-medium text-xl md:text-2xl text-center md:w-2/3 mx-auto mt-4 mb-20 font-new-kansas">
             Chaque parcours commence par une première discussion. Remplissez le formulaire ci-dessous ou utilisez les coordonnées pour me contacter.
         </div>
         <div class="px-6 lg:px-28 flex flex-col md:flex-row justify-center gap-10">
         <!-- Bloc Infos -->
-        <div class="w-full md:w-1/2 mt-10 md:mt-20 text-center md:text-left">
+        <div class="w-full md:w-1/2 mt-10 md:mt-20 text-center md:text-left font-new-kansas">
             <div class="text-[#1B1A2F] w-full lg:w-3/4 text-2xl md:text-4xl 2xl:text-6xl font-normal mb-5">
             Laissez-moi un message, ou appelez-moi directement au :
             </div>

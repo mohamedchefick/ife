@@ -35,10 +35,10 @@ const methodologySteps = [
   <div class="px-6 lg:px-28 py-10 md:py-20 relative">
     <!-- Titre -->
     <div class="w-full">
-      <div class="text-[#191A2E] font-extrabold text-4xl lg:text-5xl xl:text-6xl text-center">
+      <div class="text-[#191A2E] font-extrabold text-4xl lg:text-5xl xl:text-6xl text-center font-new-kansas">
         {{ $t("methodIfe") }}
       </div>
-      <div class="text-[#FFA401] font-bold text-4xl lg:text-5xl xl:text-6xl text-center">
+      <div class="text-[#FFA401] font-bold text-4xl lg:text-5xl xl:text-6xl text-center font-new-kansas">
         {{ $t("foundedOnListening") }}
       </div>
     </div>
@@ -72,7 +72,7 @@ const methodologySteps = [
         </div>
 
         <!-- Titre -->
-        <div class="mb-4 text-white font-semibold text-2xl md:text-3xl 2xl:text-5xl">
+        <div class="mb-4 text-white font-semibold text-2xl md:text-3xl 2xl:text-5xl font-new-kansas">
           {{ $t(step.titleKey) }}
         </div>
 

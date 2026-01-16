@@ -25,7 +25,7 @@ const currentStepComponent = computed(() => {
 <template>
   <div class="px-2 sm:px-6 lg:px-28">
     <!-- Titre principal -->
-    <div class="text-2xl lg:text-5xl 2xl:text-7xl font-semibold text-[#004E0E] pt-10 mx-auto text-center lg:w-1/2">
+    <div class="text-2xl lg:text-5xl 2xl:text-7xl font-semibold text-[#004E0E] pt-10 mx-auto text-center lg:w-1/2 font-new-kansas">
       Prenez rendez-vous avec votre nutritionniste
     </div>
 
