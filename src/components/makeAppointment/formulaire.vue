@@ -13,7 +13,7 @@ const store = useAppointmentStore()
 
 const errors = ref<Record<string, string>>({})
 const showSuccessPopup = ref(false)
-const appointmentAmount = ref(5000) // Montant en XOF (5000 XOF)
+const showRecapDialog = ref(false)
 
 const healthProblems = [
   { key: 'obesite', label: 'Surpoids ou Obésité' },
@@ -35,7 +35,6 @@ const rewardOptions = [
 
 const validateStep3 = () => {
   errors.value = {}
-  
   if (!store.problemesSante) errors.value.problemesSante = 'Veuillez sélectionner un problème de santé'
   if (!store.aversions) errors.value.aversions = 'Ce champ est obligatoire'
   if (!store.selleDailyOuiNon) errors.value.selleDailyOuiNon = 'Veuillez sélectionner une réponse'
@@ -43,19 +42,22 @@ const validateStep3 = () => {
   if (!store.dortApres22h) errors.value.dortApres22h = 'Veuillez sélectionner une réponse'
   if (!store.mangeEcrans) errors.value.mangeEcrans = 'Veuillez sélectionner une réponse'
   if (!store.faimPasse) errors.value.faimPasse = 'Veuillez sélectionner une réponse'
-  
   return Object.keys(errors.value).length === 0
 }
 
-const handleSubmit = async () => {
+const handleSubmit = () => {
   if (validateStep3()) {
-    // Lancer le paiement KKiaPay suivi de la soumission
-    const success = await store.submitAppointmentWithPayment(appointmentAmount.value)
-    if (success) {
-      showSuccessPopup.value = true
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
+    showRecapDialog.value = true
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+}
+
+const confirmAndSend = async () => {
+  showRecapDialog.value = false
+  const success = await store.submitAppointment()
+  if (success) {
+    showSuccessPopup.value = true
   } else {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -63,9 +65,7 @@ const handleSubmit = async () => {
 
 const closeSuccessPopup = () => {
   showSuccessPopup.value = false
-  // Réinitialiser le formulaire et rediriger vers la page de rendez-vous
   store.resetForm()
-  // Rediriger vers la page de rendez-vous après un court délai
   setTimeout(() => {
     router.push('/makeAppointment')
   }, 300)
@@ -457,26 +457,109 @@ const closeSuccessPopup = () => {
       <div class="flex flex-col sm:flex-row justify-between items-center gap-3 mt-8">
         <button
           @click="store.prevStep()"
-          :disabled="store.paymentProcessing || store.loading"
+          :disabled="store.loading"
           class="w-full sm:w-auto px-6 py-3 rounded-full border-2 border-[#1B712A] text-[#1B712A] font-semibold hover:bg-[#1B712A] hover:text-white transition-colors disabled:opacity-50 cursor-pointer"
          >
           ← Retour
         </button>
         <button
           @click="handleSubmit"
-          :disabled="!store.isStep3Valid() || store.paymentProcessing || store.loading"
+          :disabled="!store.isStep3Valid() || store.loading"
           :class="[
             'w-full sm:w-auto px-8 py-3 rounded-full text-white text-center text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2',
-            store.isStep3Valid() && !store.paymentProcessing && !store.loading
+            store.isStep3Valid() && !store.loading
               ? 'bg-[#1B712A] hover:bg-[#155a22] hover:scale-105 cursor-pointer shadow-lg'
               : 'bg-gray-400 cursor-not-allowed opacity-50'
           ]"
         >
-          <svg v-if="store.paymentProcessing || store.loading" class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <svg v-if="store.loading" class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
-          <span>{{ store.paymentProcessing ? 'Paiement en cours...' : store.loading ? 'Envoi en cours...' : `Payer ${appointmentAmount} XOF & Confirmer` }}</span>
+          <span>{{ store.loading ? 'Envoi en cours...' : 'Confirmer le rendez-vous' }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialog de récapitulatif -->
+  <div v-if="showRecapDialog" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl max-h-[90vh] flex flex-col">
+      <!-- En-tête -->
+      <div class="p-6 border-b border-gray-100">
+        <h3 class="text-xl font-bold text-[#1B712A]">Récapitulatif de votre rendez-vous</h3>
+        <p class="text-sm text-gray-500 mt-1">Vérifiez vos informations avant d'envoyer</p>
+      </div>
+
+      <!-- Contenu scrollable -->
+      <div class="overflow-y-auto p-6 space-y-5 text-sm">
+
+        <!-- Date & Heure -->
+        <div class="bg-[#F5F6F6] rounded-xl p-4">
+          <div class="font-semibold text-[#004E0E] mb-2">Date du rendez-vous</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><span class="text-gray-500">Date :</span> <span class="font-medium">{{ store.selectedDate }}</span></div>
+            <div><span class="text-gray-500">Heure :</span> <span class="font-medium">{{ store.selectedTime }}</span></div>
+          </div>
+        </div>
+
+        <!-- Infos personnelles -->
+        <div class="bg-[#FFFEF5] rounded-xl p-4">
+          <div class="font-semibold text-[#004E0E] mb-2">Informations personnelles</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
+            <div><span class="text-gray-500">Civilité :</span> <span class="font-medium">{{ store.civilite }}</span></div>
+            <div><span class="text-gray-500">Nom :</span> <span class="font-medium">{{ store.nomPrenom }}</span></div>
+            <div><span class="text-gray-500">Email :</span> <span class="font-medium">{{ store.email }}</span></div>
+            <div><span class="text-gray-500">Téléphone :</span> <span class="font-medium">{{ store.telephone }}</span></div>
+            <div><span class="text-gray-500">Âge :</span> <span class="font-medium">{{ store.age }} ans</span></div>
+            <div><span class="text-gray-500">Profession :</span> <span class="font-medium">{{ store.profession }}</span></div>
+            <div><span class="text-gray-500">Situation :</span> <span class="font-medium">{{ store.situationMatrimoniale }}</span></div>
+            <div><span class="text-gray-500">Enfants :</span> <span class="font-medium">{{ store.nombreEnfants }}</span></div>
+          </div>
+        </div>
+
+        <!-- Santé -->
+        <div class="bg-[#F5F6F6] rounded-xl p-4">
+          <div class="font-semibold text-[#004E0E] mb-2">Informations santé</div>
+          <div class="space-y-1">
+            <div><span class="text-gray-500">Problèmes de santé :</span> <span class="font-medium">{{ store.problemesSante }}</span></div>
+            <div><span class="text-gray-500">Allergies :</span> <span class="font-medium">{{ store.allergies || 'Aucune' }}</span></div>
+            <div><span class="text-gray-500">Aversions :</span> <span class="font-medium">{{ store.aversions }}</span></div>
+            <div v-if="store.traitementsEnCours"><span class="text-gray-500">Traitements :</span> <span class="font-medium">{{ store.traitementsEnCours }}</span></div>
+            <div v-if="store.antecedentsChirurgicaux"><span class="text-gray-500">Antécédents chirurgicaux :</span> <span class="font-medium">{{ store.antecedentsChirurgicaux }}</span></div>
+          </div>
+        </div>
+
+        <!-- Habitudes -->
+        <div class="bg-[#FFFEF5] rounded-xl p-4">
+          <div class="font-semibold text-[#004E0E] mb-2">Habitudes</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
+            <div><span class="text-gray-500">Selle quotidienne :</span> <span class="font-medium">{{ store.selleDailyOuiNon }}</span></div>
+            <div><span class="text-gray-500">Tisanes minceur :</span> <span class="font-medium">{{ store.tisanesPoidOuiNon }}</span></div>
+            <div><span class="text-gray-500">Dort après 22h :</span> <span class="font-medium">{{ store.dortApres22h }}</span></div>
+            <div><span class="text-gray-500">Mange devant écrans :</span> <span class="font-medium">{{ store.mangeEcrans }}</span></div>
+            <div><span class="text-gray-500">La faim passe :</span> <span class="font-medium">{{ store.faimPasse }}</span></div>
+            <div v-if="store.alcoolTypes.length"><span class="text-gray-500">Alcool :</span> <span class="font-medium">{{ store.alcoolTypes.join(', ') }}</span></div>
+            <div v-if="store.activitePhysique"><span class="text-gray-500">Activité physique :</span> <span class="font-medium">{{ store.activitePhysique }}</span></div>
+            <div v-if="store.heuresSommeil"><span class="text-gray-500">Sommeil :</span> <span class="font-medium">{{ store.heuresSommeil }}h</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Boutons -->
+      <div class="p-6 border-t border-gray-100 flex flex-col sm:flex-row gap-3">
+        <button
+          @click="showRecapDialog = false"
+          class="w-full sm:w-auto px-6 py-3 rounded-full border-2 border-gray-300 text-gray-600 font-semibold hover:border-gray-400 transition-colors cursor-pointer"
+        >
+          Modifier
+        </button>
+        <button
+          @click="confirmAndSend"
+          class="w-full sm:w-auto flex-1 px-6 py-3 rounded-full bg-[#1B712A] text-white font-semibold hover:bg-[#155a22] transition-colors cursor-pointer"
+        >
+          Confirmer et envoyer
         </button>
       </div>
     </div>

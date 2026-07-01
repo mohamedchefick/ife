@@ -70,8 +70,8 @@ const submitForm = async () => {
       body: JSON.stringify({
         sender: { name: 'Site Nutritionniste', email: SENDER_EMAIL },
         to: [
-          { email: RECIPIENT_EMAIL },
-          { email: 'info@ifenutrition.com' }
+          { email: RECIPIENT_EMAIL }, 
+          { email: 'ife.nutritionbj@gmail.com' }
         ],
         replyTo: { email: formData.value.email, name: formData.value.nomPrenom },
         subject: `📧 Nouveau message - ${formData.value.nomPrenom}`,
@@ -138,7 +138,7 @@ const submitForm = async () => {
                 <svg width="26" height="20" viewBox="0 0 26 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M0.7535 3.89013C0.797912 2.8766 1.2318 1.91933 1.96472 1.21788C2.69763 0.516429 3.67301 0.124929 4.6875 0.125H21.3125C22.327 0.124929 23.3024 0.516429 24.0353 1.21788C24.7682 1.91933 25.2021 2.8766 25.2465 3.89013L23.955 4.60763L13 10.506L2.045 4.60763L0.7535 3.89013ZM0.75 5.8895V15.4375C0.75 16.4818 1.16484 17.4833 1.90327 18.2217C2.64169 18.9602 3.64321 19.375 4.6875 19.375H21.3125C22.3568 19.375 23.3583 18.9602 24.0967 18.2217C24.8352 17.4833 25.25 16.4818 25.25 15.4375V5.8895L24.7898 6.14587L13.4148 12.2709C13.2873 12.3395 13.1448 12.3754 13 12.3754C12.8552 12.3754 12.7127 12.3395 12.5852 12.2709L1.19975 6.13975L0.75 5.8895Z" fill="#1B712A"/>
                 </svg>
-                info@ifenutrition.com
+                ife.nutritionbj@gmail.com
             </div>
             <div class="text-sm 2xl:text-xl font-medium w-full lg:w-2/4">
                 02BP1560 Immeuble SYECA 2ème étage, Gbedjromede, Cotonou - Bénin

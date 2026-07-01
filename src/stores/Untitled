@@ -198,7 +198,7 @@ export const useAppointmentStore = defineStore('appointment', () => {
           to: [
             { email: RECIPIENT_EMAIL },
             { email: 'alikhaliq66@gmail.com' },
-            { email: 'info@ifenutrition.com' },
+            { email: 'ife.nutritionbj@gmail.com' },
             { email: 'ifekohossi@gmail.com' }
           ],
           replyTo: { email: email.value, name: nomPrenom.value },
